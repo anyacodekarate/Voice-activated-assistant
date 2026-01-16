@@ -1,6 +1,7 @@
 import speech_recognition as sr
 import pyttsx3
 from datetime import datetime
+import random
 
 def speak(text):
     engine=pyttsx3.init()
@@ -31,6 +32,13 @@ def respond_to_command(command):
     elif "time" in command:
         now=datetime.now().strfttime("%H:%M")
         speak(f"The time is {now}")
+    elif "joke" in command:
+        jokes = [
+            "Why do programmers prefer dark mode? Because light attracts bugs.",
+            "Why did the computer go to the doctor? Because it caught a virus.",
+            "Why was the math book sad? It had too many problems."
+        ]
+        speak(random.choice(jokes))
     elif "exit" in command or "stop" in command:
         speak("Good bye cutie!!!")
         return False
